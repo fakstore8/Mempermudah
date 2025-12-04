@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup Donasi - Panduan HP</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0a4d0a 0%, #228b22 100%);
+            color: #fff;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        h1 {
+            text-align: center;
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            color: #32cd32;
+        }
+        h2 {
+            color: #90ee90;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+        .step {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #32cd32;
+        }
+        .step-number {
+            background: #32cd32;
+            color: #000;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .code-box {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            border: 1px solid #32cd32;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #32cd32 0%, #228b22 100%);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        button:active {
+            transform: scale(0.98);
+        }
+        .alert {
+            background: rgba(255, 193, 7, 0.2);
+            border: 2px solid #ffc107;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        .success {
+            background: rgba(76, 175, 80, 0.2);
+            border: 2px solid #4caf50;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        .icon {
+            font-size: 2em;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        .link-box {
+            background: rgba(50, 205, 50, 0.2);
+            border: 2px dashed #32cd32;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 15px 0;
+        }
+        .link-box input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #32cd32;
+            border-radius: 8px;
+            color: #32cd32;
+            font-family: monospace;
+            margin-top: 10px;
+        }
+        ol, ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+        li {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">🕌</div>
+        <h1>Setup Donasi Jumat Berkah</h1>
+        <p style="text-align: center; margin-bottom: 20px; opacity: 0.9;">Panduan Lengkap untuk HP 📱</p>
+
+        <!-- Step 1 -->
+        <div class="card">
+            <h2><span class="step-number">1</span> Apps Script Code</h2>
+            <p>Copy kode ini dan paste ke Apps Script Editor:</p>
+            <button onclick="copyAppsScript()">📋 Copy Apps Script Code</button>
+            <div id="copyStatus1" style="display: none;" class="success">
+                ✅ Kode berhasil di-copy! Sekarang paste ke Apps Script.
+            </div>
+            <div class="alert">
+                <strong>⚠️ Cara Paste di HP:</strong><br>
+                1. Tap tombol Copy di atas<br>
+                2. Buka Apps Script di browser<br>
+                3. Long press di editor → Paste<br>
+                4. Save (Ctrl+S atau icon 💾)
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="card">
+            <h2><span class="step-number">2</span> Deploy Apps Script</h2>
+            <ol>
+                <li>Setelah paste kode, tap <strong>Save</strong> (💾)</li>
+                <li>Tap <strong>Deploy</strong> → <strong>New deployment</strong></li>
+                <li>Tap icon ⚙️ → Pilih <strong>Web app</strong></li>
+                <li>Setting:
+                    <ul>
+                        <li><strong>Execute as:</strong> Me</li>
+                        <li><strong>Who has access:</strong> Anyone</li>
+                    </ul>
+                </li>
+                <li>Tap <strong>Deploy</strong></li>
+                <li><strong>COPY URL</strong> yang muncul</li>
+            </ol>
+            <div class="link-box">
+                <strong>📝 Simpan URL di sini:</strong>
+                <input type="text" id="scriptUrl" placeholder="Paste URL Apps Script di sini...">
+                <button onclick="saveUrl()" style="margin-top: 10px;">💾 Simpan URL</button>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="card">
+            <h2><span class="step-number">3</span> Website Script Code</h2>
+            <p>Copy kode ini untuk file <strong>script.js</strong> di website:</p>
+            <button onclick="copyWebsiteScript()">📋 Copy Website Script</button>
+            <div id="copyStatus2" style="display: none;" class="success">
+                ✅ Kode website berhasil di-copy!
+            </div>
+            <div class="alert">
+                <strong>⚠️ PENTING:</strong><br>
+                Sebelum copy, pastikan sudah isi URL Apps Script di Step 2!
+            </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="card">
+            <h2><span class="step-number">4</span> Upload ke Hosting</h2>
+            <div class="alert">
+                <strong>💡 Karena pakai HP, website harus di-hosting online:</strong>
+            </div>
+            <p><strong>Opsi 1: GitHub Pages (GRATIS, Recommended)</strong></p>
+            <ol>
+                <li>Buka <strong>github.com</strong> di browser HP</li>
+                <li>Login/Daftar akun GitHub</li>
+                <li>Buat repository baru: <strong>donasi-jumat</strong></li>
+                <li>Upload file:
+                    <ul>
+                        <li>index.html</li>
+                        <li>style.css</li>
+                        <li>script.js (yang baru)</li>
+                        <li>qris.png</li>
+                    </ul>
+                </li>
+                <li>Settings → Pages → Source: main branch</li>
+                <li>Website jadi: <strong>username.github.io/donasi-jumat</strong></li>
+            </ol>
+
+            <p style="margin-top: 20px;"><strong>Opsi 2: Netlify Drop (PALING MUDAH)</strong></p>
+            <ol>
+                <li>Buka <strong>app.netlify.com/drop</strong></li>
+                <li>Drag & drop folder project</li>
+                <li>Website langsung online!</li>
+            </ol>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="card">
+            <h2><span class="step-number">5</span> Cara Approve Donasi</h2>
+            <div class="success">
+                <strong>✅ Mudah banget dari HP!</strong>
+            </div>
+            <ol>
+                <li>Dapat notif Discord di HP</li>
+                <li>Tap link Google Sheets</li>
+                <li>Sheets terbuka di HP</li>
+                <li>Scroll ke kanan → Kolom "Approved"</li>
+                <li>Tap checkbox ✅</li>
+                <li>Done! Website otomatis update dalam 10 detik</li>
+            </ol>
+        </div>
+
+        <div class="card" style="text-align: center;">
+            <div class="icon">🤲</div>
+            <h2>Barakallahu Fiikum!</h2>
+            <p>Semoga sistem donasi ini membawa keberkahan</p>
+        </div>
+    </div>
+
+    <textarea id="appsScriptCode" style="display: none;">
+// Google Apps Script untuk Donasi Jumat Berkah
+const SHEET_NAME = 'Sheet1';
+const DISCORD_WEBHOOK = 'https://discord.com/api/webhooks/1445487652735549683/b_CQGchcumc0G0pAy0hq6ABAXW9Ei9wQolEvwwoS2g66lLR3LZcU6Wf6UhJm19O-MFjG';
+
+function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+    if (data.action === 'submit_donation') {
+      return submitDonation(data);
+    } else if (data.action === 'get_donations') {
+      return getDonations();
+    }
+    return ContentService.createTextOutput(JSON.stringify({success: false, message: 'Invalid action'})).setMimeType(ContentService.MimeType.JSON);
+  } catch (error) {
+    return ContentService.createTextOutput(JSON.stringify({success: false, message: error.toString()})).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doGet(e) {
+  try {
+    return getDonations();
+  } catch (error) {
+    return ContentService.createTextOutput(JSON.stringify({success: false, message: error.toString()})).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function submitDonation(data) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
+  const timestamp = new Date();
+  const id = timestamp.getTime();
+  sheet.appendRow([timestamp, data.name, data.amount, data.proofUrl || 'No proof', 'FALSE', id]);
+  sendDiscordNotification(data.name, data.amount, id);
+  return ContentService.createTextOutput(JSON.stringify({success: true, message: 'Donasi berhasil disimpan', id: id})).setMimeType(ContentService.MimeType.JSON);
+}
+
+function getDonations() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
+  const data = sheet.getDataRange().getValues();
+  const donations = [];
+  for (let i = 1; i < data.length; i++) {
+    const row = data[i];
+    const approved = row[4];
+    if (approved === true || approved === 'TRUE' || approved === 'true') {
+      donations.push({timestamp: row[0], name: row[1], amount: row[2], proofUrl: row[3], id: row[5]});
+    }
+  }
+  return ContentService.createTextOutput(JSON.stringify({success: true, donations: donations})).setMimeType(ContentService.MimeType.JSON);
+}
+
+function sendDiscordNotification(name, amount, id) {
+  const sheetUrl = SpreadsheetApp.getActiveSpreadsheet().getUrl();
+  const embed = {
+    title: "🕌 DONASI JUMAT BERKAH BARU!",
+    description: "Ada donasi baru! Buka Google Sheets untuk approve.\n\n**ID: " + id + "**",
+    color: 2263842,
+    fields: [
+      {name: "👤 Nama", value: name, inline: true},
+      {name: "💵 Nominal", value: "Rp " + Number(amount).toLocaleString('id-ID'), inline: true},
+      {name: "📊 Sheets", value: "[Klik untuk approve](" + sheetUrl + ")", inline: false}
+    ],
+    timestamp: new Date().toISOString()
+  };
+  const payload = {content: "🔔 **DONASI BARU!** Tap link Sheets, centang kolom Approved di row ID: " + id, embeds: [embed]};
+  const options = {method: 'post', contentType: 'application/json', payload: JSON.stringify(payload), muteHttpExceptions: true};
+  try {
+    UrlFetchApp.fetch(DISCORD_WEBHOOK, options);
+  } catch (error) {
+    Logger.log('Error: ' + error);
+  }
+}
+    </textarea>
+
+    <textarea id="websiteScriptTemplate" style="display: none;">
+const GOOGLE_SCRIPT_URL = 'PASTE_URL_APPS_SCRIPT_DI_SINI';
+const DISCORD_WEBHOOK = 'https://discord.com/api/webhooks/1445487652735549683/b_CQGchcumc0G0pAy0hq6ABAXW9Ei9wQolEvwwoS2g66lLR3LZcU6Wf6UhJm19O-MFjG';
+
+const donors = [];
+let isLoading = false;
+
+function createConfetti() {
+    const colors = ['#32cd32', '#228b22', '#90ee90', '#00ff00'];
+    for (let i = 0; i < 50; i++) {
+        setTimeout(() => {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animationDelay = Math.random() * 2 + 's';
+            confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            document.getElementById('thankYouModal').appendChild(confetti);
+            setTimeout(() => confetti.remove(), 3000);
+        }, i * 30);
+    }
+}
+
+function closeThankYouModal() {
+    document.getElementById('thankYouModal').classList.remove('show');
+    document.querySelector('.donors-section').scrollIntoView({ behavior: 'smooth' });
+}
+
+function formatRupiah(amount) {
+    return new Intl.NumberFormat('id-ID', {style: 'currency', currency: 'IDR', minimumFractionDigits: 0}).format(amount);
+}
+
+function updateDonorList() {
+    const donorList = document.getElementById('donorList');
+    const totalAmount = document.getElementById('totalAmount');
+    if (donors.length === 0) {
+        donorList.innerHTML = '<p style="text-align: center; color: #808080; padding: 40px;">Belum ada donatur. Jadilah yang pertama! 🕌</p>';
+        totalAmount.textContent = 'Rp 0';
+        return;
+    }
+    const total = donors.reduce((sum, donor) => sum + donor.amount, 0);
+    totalAmount.textContent = formatRupiah(total);
+    donorList.innerHTML = donors.map(donor => `<div class="donor-item"><div class="donor-name">🤲 ${donor.name}</div><div class="donor-amount">${formatRupiah(donor.amount)}</div></div>`).join('');
+}
+
+async function loadDonations() {
+    if (isLoading) return;
+    isLoading = true;
+    try {
+        const response = await fetch(GOOGLE_SCRIPT_URL);
+        const data = await response.json();
+        if (data.success && data.donations) {
+            donors.length = 0;
+            data.donations.forEach(donation => {
+                donors.push({name: donation.name, amount: parseInt(donation.amount)});
+            });
+            donors.reverse();
+            updateDonorList();
+        }
+    } catch (error) {
+        console.error('Error:', error);
+    } finally {
+        isLoading = false;
+    }
+}
+
+async function uploadToImgur(file) {
+    const formData = new FormData();
+    formData.append('image', file);
+    try {
+        const response = await fetch('https://api.imgur.com/3/image', {
+            method: 'POST',
+            headers: {'Authorization': 'Client-ID 4e6e7e11a8c6c2c'},
+            body: formData
+        });
+        const data = await response.json();
+        if (data.success) return data.data.link;
+        return null;
+    } catch (error) {
+        console.error('Error:', error);
+        return null;
+    }
+}
+
+async function submitDonation(name, amount, proofFile) {
+    try {
+        const proofUrl = await uploadToImgur(proofFile);
+        const payload = {action: 'submit_donation', name: name, amount: amount, proofUrl: proofUrl || 'No proof'};
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            headers: {'Content-Type': 'text/plain'},
+            body: JSON.stringify(payload)
+        });
+        const data = await response.json();
+        if (data.success) return data.id;
+        else throw new Error(data.message || 'Gagal');
+    } catch (error) {
+        console.error('Error:', error);
+        throw error;
+    }
+}
+
+document.getElementById('donationForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const amount = parseInt(document.getElementById('amount').value);
+    const proofFile = document.getElementById('proof').files[0];
+    if (!proofFile) {
+        alert('Mohon upload bukti transfer!');
+        return;
+    }
+    const submitBtn = document.getElementById('submitBtn');
+    const successMessage = document.getElementById('successMessage');
+    submitBtn.disabled = true;
+    submitBtn.textContent = '⏳ Mengirim...';
+    try {
+        const donationId = await submitDonation(name, amount, proofFile);
+        successMessage.classList.add('show');
+        document.getElementById('thankYouModal').classList.add('show');
+        createConfetti();
+        document.getElementById('donationForm').reset();
+        setTimeout(() => {successMessage.classList.remove('show');}, 5000);
+        console.log('✅ Donasi berhasil! ID: JUMAT-' + donationId);
+    } catch (error) {
+        alert('Error: ' + error.message);
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '🎁 Kirim Donasi Berkah';
+    }
+});
+
+setInterval(loadDonations, 10000);
+loadDonations();
+console.log('🕌 Sistem Donasi Jumat Berkah - Aktif ✅');
+    </textarea>
+
+    <script>
+        function copyAppsScript() {
+            const code = document.getElementById('appsScriptCode').value;
+            navigator.clipboard.writeText(code).then(() => {
+                document.getElementById('copyStatus1').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('copyStatus1').style.display = 'none';
+                }, 3000);
+            });
+        }
+
+        function saveUrl() {
+            const url = document.getElementById('scriptUrl').value;
+            if (url.trim() === '') {
+                alert('⚠️ Mohon paste URL Apps Script terlebih dahulu!');
+                return;
+            }
+            localStorage.setItem('appsScriptUrl', url);
+            alert('✅ URL berhasil disimpan!');
+        }
+
+        function copyWebsiteScript() {
+            const savedUrl = localStorage.getItem('appsScriptUrl');
+            if (!savedUrl) {
+                alert('⚠️ Mohon simpan URL Apps Script di Step 2 terlebih dahulu!');
+                return;
+            }
+            let code = document.getElementById('websiteScriptTemplate').value;
+            code = code.replace('PASTE_URL_APPS_SCRIPT_DI_SINI', savedUrl);
+            navigator.clipboard.writeText(code).then(() => {
+                document.getElementById('copyStatus2').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('copyStatus2').style.display = 'none';
+                }, 3000);
+            });
+        }
+
+        // Load saved URL if exists
+        window.addEventListener('load', function() {
+            const savedUrl = localStorage.getItem('appsScriptUrl');
+            if (savedUrl) {
+                document.getElementById('scriptUrl').value = savedUrl;
+            }
+        });
+    </script>
+</body>
+</html>
